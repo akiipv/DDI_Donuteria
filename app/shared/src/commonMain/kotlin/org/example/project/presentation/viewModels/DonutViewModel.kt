@@ -14,26 +14,10 @@ class DonutViewModel : ViewModel() {
     init {
         _uiState.value = _uiState.value.copy(
             donuts = listOf(
-                DonutUIState(
-                    name = "Donut clásico",
-                    description = "Donut tradicional",
-                    price = 1.50
-                ),
-                DonutUIState(
-                    name = "Donut de chocolate",
-                    description = "Donut con chocolate",
-                    price = 2.00
-                ),
-                DonutUIState(
-                    name = "Donut de vainilla",
-                    description = "Donut con vanilla",
-                    price = 1.00
-                ),
-                DonutUIState(
-                    name = "Donut",
-                    description = "Donut",
-                    price = 3.50
-                )
+                DonutUIState(),
+                DonutUIState(),
+                DonutUIState(),
+                DonutUIState()
             )
         )
     }

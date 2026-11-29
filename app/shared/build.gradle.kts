@@ -97,6 +97,7 @@ kotlin {
     }
 }
 compose.resources {
+    publicResClass = true
     packageOfResClass = "org.example.project.generated.resources"
 }
 

@@ -4,6 +4,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -71,6 +72,7 @@ import androidx.compose.ui.graphics.PaintingStyle.Companion.Stroke
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.key.Key.Companion.R
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
@@ -89,6 +91,7 @@ import org.example.project.generated.resources.placeholder
 import org.example.project.generated.resources.promo
 import org.example.project.presentation.states.DonutUIState
 import org.example.project.presentation.viewModels.*
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -96,7 +99,8 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun HomeDonuteria(
-    viewModel: DonutViewModel = koinViewModel()
+    viewModel: DonutViewModel = koinViewModel(),
+    pulsarBoton: () -> Unit
 ) {
     val state = viewModel.uiState.collectAsState().value
 
@@ -105,60 +109,7 @@ fun HomeDonuteria(
             .fillMaxSize()
             .background(color = colorScheme.surface),
         topBar = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 142.dp, max = 142.dp)
-                    .background(color = colorScheme.surface)
-                    .padding(start = 45.dp, end = 45.dp),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Menu,
-                    contentDescription = null,
-                    modifier = Modifier.size(60.dp)
-                )
-                Spacer(Modifier.weight(1f))
-                Surface(
-                    modifier = Modifier
-                        .fillMaxWidth(0.3f)
-                        .height(60.dp),
-                    shape = CircleShape,
-                    color = colorScheme.surface,
-                    shadowElevation = 10.dp,
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 20.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(Res.string.placeholder),
-                            style = typography.bodyLarge,
-                            color = colorScheme.inverseSurface.copy(alpha = 0.7f),
-                        )
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = null,
-                            tint = Color(0xFF1C1B1F),
-                            modifier = Modifier
-                                .align(Alignment.CenterEnd)
-                                .size(28.dp)
-                        )
-                    }
-                }
-                Spacer(Modifier.weight(1f))
-                Image(
-                    painter = painterResource(Res.drawable.logo),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .size(60.dp)
-                        .scale(2.9f)
-                        .padding(top = 5.dp)
-                )
-            }
+            topBarra {  }
         }
     ) { innerPadding ->
         Column(
@@ -167,8 +118,8 @@ fun HomeDonuteria(
                 .background(color = colorScheme.primaryContainer)
                 .background(
                     brush = Brush.verticalGradient(
-                        0.0f to colorScheme.secondaryContainer,
-                        1.0f to colorScheme.secondaryContainer,
+                        0.0f to colorScheme.secondary,
+                        1.0f to colorScheme.secondary,
                         1.0f to Color.Transparent,
                         startY = 0f,
                         endY = 187f
@@ -195,35 +146,19 @@ fun HomeDonuteria(
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 200.dp, end = 60.dp),
+                        .padding(start = 200.dp, end = 120.dp, bottom = 20.dp)
+                    //    .offset(y = 20.dp)
+                    ,
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
-                        modifier = Modifier.weight(1.6f),
+                        modifier = Modifier
+                            .weight(1.6f)
+                            .offset(y = (-35).dp),
                         contentAlignment = Alignment.CenterStart
                     ) {
-                        Text(
-                            text = stringResource(Res.string.promo),
-                            style = typography.displayLarge.copy(
-                                fontSize = 67.sp,
-                                drawStyle = Stroke(width = 5f, join = StrokeJoin.Round)
-                            ),
-                            color = Color.Black,
-                            fontWeight = FontWeight.Black,
-                            textAlign = TextAlign.Start,
-                            letterSpacing = 6.sp,
-                            lineHeight = 1.218.em
-                        )
-                        Text(
-                            text = stringResource(Res.string.promo),
-                            style = typography.displayLarge.copy(fontSize = 67.sp),
-                            color = Color.Black,
-                            fontWeight = FontWeight.Black,
-                            textAlign = TextAlign.Start,
-                            letterSpacing = 6.sp,
-                            lineHeight = 1.218.em
-                        )
+                        textBorde(Res.string.promo)
                     }
 
                     Box(
@@ -231,27 +166,11 @@ fun HomeDonuteria(
                             .weight(2f),
                         contentAlignment = Alignment.Center
                     ) {
-                        Image(
-                            painter = painterResource(Res.drawable.donut_rosa),
-                            contentDescription = null,
-                            colorFilter = ColorFilter.tint(colorScheme.secondary.copy(alpha = 0.7f)),
+                        DonutWshadow(
                             modifier = Modifier
-                                .fillMaxWidth(0.9f)
-                                .offset(y = 24.dp)
-                                .blur(16.dp, BlurredEdgeTreatment.Unbounded)
-                        )
-                        Image(
-                            painter = painterResource(Res.drawable.donut_rosa),
-                            contentDescription = null,
-                            colorFilter = ColorFilter.tint(Color.White),
-                            modifier = Modifier
-                                .fillMaxWidth(0.9f)
-                                .offset(x = 0.dp, y = 4.dp)
-                        )
-                        Image(
-                            painter = painterResource(Res.drawable.donut_rosa),
-                            contentDescription = null,
-                            modifier = Modifier.fillMaxWidth(0.9f)
+                                .align(Alignment.Center)
+                                .fillMaxWidth(0.6f),
+                            Res.drawable.donut_rosa
                         )
                     }
                 }
@@ -265,6 +184,7 @@ fun HomeDonuteria(
                         .fillMaxWidth(0.18f)
                 )
             }
+            Spacer(Modifier.height(10.dp))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -272,7 +192,7 @@ fun HomeDonuteria(
                 horizontalArrangement = Arrangement.spacedBy(50.dp)
             ) {
                 state.donuts.forEach { donut ->
-                    DonutCard(donut, modifier = Modifier.weight(1f))
+                    DonutCard(donut, modifier = Modifier.weight(1f), pulsarBoton)
                 }
             }
         }
@@ -282,14 +202,16 @@ fun HomeDonuteria(
 @Composable
 fun DonutCard(
     item: DonutUIState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    pulsarBoton: () -> Unit
 ) {
     val colorScheme = colorScheme
     val typography = typography
 
     Card(
         modifier = modifier
-            .aspectRatio(1.35f),
+            .fillMaxWidth(0.9f)
+            .aspectRatio(1.55f),
         shape = RoundedCornerShape(36.dp),
         colors = CardDefaults.cardColors(
             containerColor = colorScheme.surface
@@ -299,15 +221,16 @@ fun DonutCard(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
+            verticalArrangement = Arrangement.SpaceEvenly
         ) {
             Row(
                 modifier = Modifier
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .padding(20.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(20.dp)
+                horizontalArrangement = Arrangement.spacedBy(40.dp)
             ) {
                 Image(
                     painter = painterResource(item.image),
@@ -320,36 +243,143 @@ fun DonutCard(
                 ) {
                     Text(
                         text = item.name,
-                        style = typography.headlineMedium,
+                        style = typography.headlineLarge,
                         color = colorScheme.onSurface,
                         maxLines = 1
                     )
                     Text(
                         text = item.description,
-                        style = typography.bodySmall,
+                        style = typography.bodyMedium,
                         color = colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
                     )
                 }
             }
             Box(
                 modifier = Modifier
-                    .fillMaxWidth(0.55f)
-                    .heightIn(min = 60.dp, max = 60.dp)
-                    .background(
-                        color = colorScheme.primaryContainer,
-                        shape = RoundedCornerShape(999.dp)
-                    )
+                    .fillMaxWidth(0.6f)
+                    .height(80.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(colorScheme.primaryContainer)
                     .border(1.dp, colorScheme.secondary.copy(alpha = 0.4f), RoundedCornerShape(999.dp))
-                    .padding(vertical = 8.dp),
+                    .clickable(onClick = pulsarBoton),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = "${item.price.toString().replace(".", "’")}$",
-                    style = typography.headlineSmall,
+                    style = typography.headlineMedium,
                     color = colorScheme.secondary,
                     textAlign = TextAlign.Center
                 )
             }
         }
+    }
+}
+
+@Composable
+fun DonutWshadow(
+    modifier: Modifier = Modifier,
+    resource: DrawableResource
+) {
+    Image(
+        painter = painterResource(resource),
+        contentDescription = null,
+        colorFilter = ColorFilter.tint(colorScheme.secondary.copy(alpha = 0.6f)),
+        contentScale = ContentScale.FillWidth,
+        modifier = modifier
+            .offset(y = 24.dp)
+            .blur(16.dp, BlurredEdgeTreatment.Unbounded)
+    )
+    Image(
+        painter = painterResource(resource),
+        contentDescription = null,
+        colorFilter = ColorFilter.tint(Color.White),
+        contentScale = ContentScale.FillWidth,
+        modifier = modifier
+            .offset(x = 0.dp, y = 4.dp)
+    )
+    Image(
+        painter = painterResource(resource),
+        contentDescription = null,
+        contentScale = ContentScale.FillWidth,
+        modifier = modifier
+
+    )
+}
+
+@Composable
+fun textBorde(
+    resource: StringResource
+) {
+    Text(
+        text = stringResource(resource),
+        style = typography.displayLarge.copy(
+            drawStyle = Stroke(width = 5f, join = StrokeJoin.Round)
+        )
+    )
+    Text(
+        text = stringResource(resource),
+        style = typography.displayLarge
+    )
+}
+
+@Composable
+fun topBarra(
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 142.dp, max = 142.dp)
+            .background(color = colorScheme.surface)
+            .padding(start = 45.dp, end = 45.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = Icons.Default.Menu,
+            contentDescription = null,
+            modifier = Modifier
+                .size(60.dp)
+                .clickable(onClick = onClick)
+        )
+        Spacer(Modifier.weight(1f))
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth(0.3f)
+                .height(70.dp),
+            shape = CircleShape,
+            color = colorScheme.surface,
+            shadowElevation = 10.dp,
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 20.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(Res.string.placeholder),
+                    style = typography.bodyLarge,
+                    color = colorScheme.inverseSurface.copy(alpha = 0.7f),
+                )
+                Icon(
+                    imageVector = Icons.Default.Search,
+                    contentDescription = null,
+                    tint = Color(0xFF1C1B1F),
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .size(28.dp)
+                )
+            }
+        }
+        Spacer(Modifier.weight(1f))
+        Image(
+            painter = painterResource(Res.drawable.logo),
+            contentDescription = null,
+            modifier = Modifier
+                .size(60.dp)
+                .scale(2.9f)
+                .padding(top = 5.dp)
+        )
     }
 }

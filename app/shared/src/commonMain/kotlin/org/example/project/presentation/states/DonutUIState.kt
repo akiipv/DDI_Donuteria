@@ -6,7 +6,10 @@ import org.jetbrains.compose.resources.DrawableResource
 
 data class DonutUIState(
     val image: DrawableResource = Res.drawable.donut_normal,
-    val name: String = "Donut ñam ñam",
-    val description: String = "",
-    val price: Double = 0.0
+    val name: String = "Donut",
+    val description: String = "Donut",
+    val price: Double = 3.45,
+    val sabor: String = "Sabor",
+    val relleno: String = "Relleno",
+    val glaseado: String = "Glaseado"
 )

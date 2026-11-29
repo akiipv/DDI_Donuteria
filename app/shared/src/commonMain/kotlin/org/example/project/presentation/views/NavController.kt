@@ -17,7 +17,9 @@ fun navController(
     ) {
         // Destino 1: Inicio (Flujo en Pila hacia Detalle)
         composable("HomeDonuteria") {
-            HomeDonuteria()
+            HomeDonuteria(pulsarBoton = {
+                    navController.navigate("FormularioDonuteria")
+            })
         }
 
         // Destino 1: Inicio (Flujo en Pila hacia Detalle)
