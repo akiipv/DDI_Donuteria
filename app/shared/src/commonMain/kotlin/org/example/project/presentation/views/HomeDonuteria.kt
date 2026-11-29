@@ -3,6 +3,7 @@ package org.example.project.presentation.views
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -74,6 +75,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.max
@@ -106,7 +108,7 @@ fun HomeDonuteria(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 140.dp, max = 140.dp)
+                    .heightIn(min = 142.dp, max = 142.dp)
                     .background(color = colorScheme.surface)
                     .padding(start = 45.dp, end = 45.dp),
                 horizontalArrangement = Arrangement.Center,
@@ -134,9 +136,8 @@ fun HomeDonuteria(
                     ) {
                         Text(
                             text = stringResource(Res.string.placeholder),
-                            style = typography.bodyMedium,
+                            style = typography.bodyLarge,
                             color = colorScheme.inverseSurface.copy(alpha = 0.7f),
-                            fontWeight = FontWeight.Bold
                         )
                         Icon(
                             imageVector = Icons.Default.Search,
@@ -170,14 +171,14 @@ fun HomeDonuteria(
                         1.0f to colorScheme.secondaryContainer,
                         1.0f to Color.Transparent,
                         startY = 0f,
-                        endY = 185f
+                        endY = 187f
                     )
                 )
                 .background(
                     brush = Brush.verticalGradient(
                         0.00f to Color.Transparent,
                         0.55f to Color.Transparent,
-                        0.75f to colorScheme.surface,
+                        0.70f to colorScheme.surface,
                         1.0f to colorScheme.surface,
                         startY = 5f
                     )
@@ -194,7 +195,7 @@ fun HomeDonuteria(
                 Row(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(start = 140.dp, end = 60.dp),
+                        .padding(start = 200.dp, end = 60.dp),
                     horizontalArrangement = Arrangement.spacedBy(20.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -205,8 +206,8 @@ fun HomeDonuteria(
                         Text(
                             text = stringResource(Res.string.promo),
                             style = typography.displayLarge.copy(
-                                fontSize = 74.sp,
-                                drawStyle = Stroke(width = 3f, join = StrokeJoin.Round)
+                                fontSize = 67.sp,
+                                drawStyle = Stroke(width = 5f, join = StrokeJoin.Round)
                             ),
                             color = Color.Black,
                             fontWeight = FontWeight.Black,
@@ -216,7 +217,7 @@ fun HomeDonuteria(
                         )
                         Text(
                             text = stringResource(Res.string.promo),
-                            style = typography.displayLarge.copy(fontSize = 74.sp),
+                            style = typography.displayLarge.copy(fontSize = 67.sp),
                             color = Color.Black,
                             fontWeight = FontWeight.Black,
                             textAlign = TextAlign.Start,
@@ -227,16 +228,15 @@ fun HomeDonuteria(
 
                     Box(
                         modifier = Modifier
-                            .weight(2f)
-                            .scale(1.0f),
+                            .weight(2f),
                         contentAlignment = Alignment.Center
                     ) {
                         Image(
                             painter = painterResource(Res.drawable.donut_rosa),
                             contentDescription = null,
-                            colorFilter = ColorFilter.tint(colorScheme.secondary.copy(alpha = 0.4f)),
+                            colorFilter = ColorFilter.tint(colorScheme.secondary.copy(alpha = 0.7f)),
                             modifier = Modifier
-                                .fillMaxWidth(0.80f)
+                                .fillMaxWidth(0.9f)
                                 .offset(y = 24.dp)
                                 .blur(16.dp, BlurredEdgeTreatment.Unbounded)
                         )
@@ -245,13 +245,13 @@ fun HomeDonuteria(
                             contentDescription = null,
                             colorFilter = ColorFilter.tint(Color.White),
                             modifier = Modifier
-                                .fillMaxWidth(0.80f)
+                                .fillMaxWidth(0.9f)
                                 .offset(x = 0.dp, y = 4.dp)
                         )
                         Image(
                             painter = painterResource(Res.drawable.donut_rosa),
                             contentDescription = null,
-                            modifier = Modifier.fillMaxWidth(0.80f)
+                            modifier = Modifier.fillMaxWidth(0.9f)
                         )
                     }
                 }
@@ -268,7 +268,7 @@ fun HomeDonuteria(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 90.dp, vertical = 50.dp),
+                    .padding(start = 130.dp, end = 130.dp, bottom = 40.dp),
                 horizontalArrangement = Arrangement.spacedBy(50.dp)
             ) {
                 state.donuts.forEach { donut ->
@@ -290,7 +290,7 @@ fun DonutCard(
     Card(
         modifier = modifier
             .aspectRatio(1.35f),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(36.dp),
         colors = CardDefaults.cardColors(
             containerColor = colorScheme.surface
         ),
@@ -298,10 +298,10 @@ fun DonutCard(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.SpaceBetween
         ) {
             Row(
                 modifier = Modifier
@@ -313,9 +313,11 @@ fun DonutCard(
                     painter = painterResource(item.image),
                     contentDescription = item.name,
                     modifier = Modifier
-                        .size(80.dp)
+                        .weight(1f)
                 )
-                Column {
+                Column(
+                    modifier = Modifier.weight(1.6f)
+                ) {
                     Text(
                         text = item.name,
                         style = typography.headlineMedium,
@@ -329,7 +331,6 @@ fun DonutCard(
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(14.dp))
             Box(
                 modifier = Modifier
                     .fillMaxWidth(0.55f)
@@ -338,11 +339,12 @@ fun DonutCard(
                         color = colorScheme.primaryContainer,
                         shape = RoundedCornerShape(999.dp)
                     )
+                    .border(1.dp, colorScheme.secondary.copy(alpha = 0.4f), RoundedCornerShape(999.dp))
                     .padding(vertical = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "${item.price.toString().replace(".", "'")}$",
+                    text = "${item.price.toString().replace(".", "’")}$",
                     style = typography.headlineSmall,
                     color = colorScheme.secondary,
                     textAlign = TextAlign.Center
