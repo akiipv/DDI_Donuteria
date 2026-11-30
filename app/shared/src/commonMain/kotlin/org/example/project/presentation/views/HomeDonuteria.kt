@@ -100,106 +100,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun HomeDonuteria(
+expect fun HomeDonuteria(
     viewModel: DonutViewModel = koinViewModel(),
     pulsarBoton: () -> Unit
-) {
-    val state = viewModel.uiState.collectAsState().value
-
-    Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(color = colorScheme.surface),
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(color = colorScheme.primaryContainer)
-                .background(
-                    brush = Brush.verticalGradient(
-                        0.0f to colorScheme.secondary,
-                        1.0f to colorScheme.secondary,
-                        1.0f to Color.Transparent,
-                        startY = 0f,
-                        endY = 10f
-                    )
-                )
-                .background(
-                    brush = Brush.verticalGradient(
-                        0.00f to Color.Transparent,
-                        0.55f to Color.Transparent,
-                        0.70f to colorScheme.surface,
-                        1.0f to colorScheme.surface,
-                        startY = 5f
-                    )
-                )
-                .padding(innerPadding)
-        ) {
-            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .heightIn(min = max(maxHeight, maxWidth * 0.4f)),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(start = 200.dp, end = 120.dp, bottom = 20.dp),
-                            horizontalArrangement = Arrangement.spacedBy(20.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .weight(1.6f)
-                                    .offset(y = (-35).dp),
-                                contentAlignment = Alignment.CenterStart
-                            ) {
-                                TextBorde(Res.string.promo)
-                            }
-                            Box(
-                                modifier = Modifier.weight(2f),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                DonutWshadow(
-                                    modifier = Modifier
-                                        .align(Alignment.Center)
-                                        .fillMaxWidth(0.6f),
-                                    Res.drawable.donut_rosa
-                                )
-                            }
-                        }
-                        Image(
-                            painter = painterResource(Res.drawable.oferta),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .align(Alignment.BottomCenter)
-                                .offset(y = (-30).dp)
-                                .fillMaxWidth(0.18f)
-                        )
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 130.dp, end = 130.dp, bottom = 40.dp),
-                        horizontalArrangement = Arrangement.spacedBy(50.dp)
-                    ) {
-                        state.donuts.forEach { donut ->
-                            DonutCard(donut, modifier = Modifier.weight(1f), pulsarBoton)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
+)
 
 @Composable
 fun DonutCard(
@@ -207,9 +111,6 @@ fun DonutCard(
     modifier: Modifier = Modifier,
     pulsarBoton: () -> Unit
 ) {
-    val colorScheme = colorScheme
-    val typography = typography
-
     Card(
         modifier = modifier
             .fillMaxWidth(0.9f)
@@ -227,53 +128,71 @@ fun DonutCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceEvenly
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(20.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(40.dp)
-            ) {
-                Image(
-                    painter = painterResource(item.image),
-                    contentDescription = item.name,
-                    modifier = Modifier
-                        .weight(1f)
-                )
-                Column(
-                    modifier = Modifier.weight(1.6f)
-                ) {
-                    Text(
-                        text = item.name,
-                        style = typography.headlineLarge,
-                        color = colorScheme.onSurface,
-                        maxLines = 1
-                    )
-                    Text(
-                        text = item.description,
-                        style = typography.bodyMedium,
-                        color = colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
-                    )
-                }
-            }
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(0.6f)
-                    .height(80.dp)
-                    .clip(RoundedCornerShape(999.dp))
-                    .background(colorScheme.primaryContainer)
-                    .border(1.dp, colorScheme.secondary.copy(alpha = 0.4f), RoundedCornerShape(999.dp))
-                    .clickable(onClick = pulsarBoton),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "${item.price.toString().replace(".", "’")}$",
-                    style = typography.headlineMedium,
-                    color = colorScheme.secondary,
-                    textAlign = TextAlign.Center
-                )
-            }
+            DonutWNombre(item)
+            CardPrecio(item, pulsarBoton)
         }
+    }
+}
+
+@Composable
+fun DonutWNombre(
+    item: DonutUIState,
+    modifier: Modifier = Modifier
+        .fillMaxWidth()
+        .padding(20.dp),
+    spaced: Int = 40
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spaced.dp)
+    ) {
+        Image(
+            painter = painterResource(item.image),
+            contentDescription = item.name,
+            modifier = Modifier
+                .weight(1f)
+        )
+        Column(
+            modifier = Modifier.weight(1.6f)
+        ) {
+            Text(
+                text = item.name,
+                style = typography.headlineLarge,
+                color = colorScheme.onSurface,
+                maxLines = 1
+            )
+            Text(
+                text = item.description,
+                style = typography.bodyMedium,
+                color = colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+            )
+        }
+    }
+}
+
+@Composable
+fun CardPrecio(
+    item: DonutUIState,
+    pulsarBoton: () -> Unit,
+    modifier: Modifier = Modifier
+        .fillMaxWidth(0.6f)
+        .height(80.dp)
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(999.dp))
+            .background(colorScheme.primaryContainer)
+            .border(1.dp, colorScheme.secondary.copy(alpha = 0.4f), RoundedCornerShape(999.dp))
+            .clickable(onClick = pulsarBoton),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "${item.price.toString().replace(".", "’")}$",
+            style = typography.headlineMedium,
+            color = colorScheme.secondary,
+            textAlign = TextAlign.Center
+        )
     }
 }
 
@@ -310,26 +229,33 @@ fun DonutWshadow(
 
 @Composable
 fun TextBorde(
-    resource: StringResource
+    resource: StringResource,
+    sp: Int = typography.displayLargeEmphasized.fontSize.value.toInt(),
+    letterSpace: Int = typography.displayLargeEmphasized.letterSpacing.value.toInt()
 ) {
     Text(
         text = stringResource(resource),
         style = typography.displayLargeEmphasized.copy(
             drawStyle = Stroke(width = 5f, join = StrokeJoin.Round)
-        )
+        ),
+        fontSize = sp.sp,
+        letterSpacing = letterSpace.sp
     )
     Text(
         text = stringResource(resource),
-        style = typography.displayLargeEmphasized
+        style = typography.displayLargeEmphasized,
+        fontSize = sp.sp,
+        letterSpacing = letterSpace.sp
     )
 }
 
 @Composable
 fun TopBarra(
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 142.dp, max = 142.dp)
             .background(color = colorScheme.surface)

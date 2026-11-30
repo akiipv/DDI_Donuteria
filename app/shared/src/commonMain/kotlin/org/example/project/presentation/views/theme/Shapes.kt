@@ -10,6 +10,7 @@ val AppShapes = Shapes(
     medium = RoundedCornerShape(12.dp),      // Cards de elementos, contenedores
     large = RoundedCornerShape(16.dp), // FAB, NavigationDrawer
     largeIncreased = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(28.dp),   // AlertDialog, ModalBottomSheet
+    extraLarge = RoundedCornerShape(28.dp),
+    extraLargeIncreased = RoundedCornerShape(32.dp),                          // AlertDialog, ModalBottomSheet
     extraExtraLarge = RoundedCornerShape(45.dp)
 )

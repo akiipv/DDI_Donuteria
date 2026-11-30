@@ -46,6 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -69,182 +70,18 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun FormularioDonuteria(
+expect fun FormularioDonuteria(
     viewModel: DonutViewModel = koinViewModel(),
     terminarForm: () -> Unit
-) {
-    val state = viewModel.uiState.collectAsState().value
-    var value by remember { mutableStateOf("") }
-
-    Scaffold(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(color = colorScheme.surface),
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(color = colorScheme.primaryContainer)
-                .background(
-                    brush = Brush.verticalGradient(
-                        0.0f to colorScheme.secondary,
-                        1.0f to colorScheme.secondary,
-                        1.0f to Color.Transparent,
-                        startY = 0f,
-                        endY = 10f
-                    )
-                )
-                .background(
-                    brush = Brush.verticalGradient(
-                        0.00f to Color.Transparent,
-                        0.85f to Color.Transparent,
-                        0.97f to colorScheme.surface,
-                        1.0f to colorScheme.surface,
-                        startY = 5f
-                    )
-                )
-                .padding(innerPadding)
-                .padding(horizontal = 30.dp, vertical = 16.dp)
-                .verticalScroll(state = rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(
-                text = stringResource(Res.string.orderTitle),
-                style = typography.displayLarge,
-                color = colorScheme.surface,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(bottom = 8.dp)
-            )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(IntrinsicSize.Min)
-                    .padding(horizontal = 30.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(40.dp)
-            ) {
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth(0.9f)
-                            .aspectRatio(1.23f)
-                            .align(Alignment.CenterHorizontally),
-                        shape = RoundedCornerShape(36.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = colorScheme.secondaryContainer
-                        )
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .align(Alignment.CenterHorizontally)
-                                .fillMaxWidth(0.6f)
-                                .fillMaxHeight(0.85f),
-                            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-                            horizontalAlignment = Alignment.Start
-                        ) {
-                            val list = listOf(
-                                stringResource(Res.string.chocolate),
-                                stringResource(Res.string.vanilla),
-                                stringResource(Res.string.cream)
-                            )
-                            TextoSelector(list, stringResource(Res.string.flavor))
-                            TextoSelector(list, stringResource(Res.string.stuffed))
-                            TextoSelector(list, stringResource(Res.string.glazed))
-                        }
-                    }
-                }
-
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically)
-                ) {
-                    Text(
-                        text = stringResource(Res.string.details),
-                        style = typography.headlineLarge,
-                        color = colorScheme.onSurface,
-                        textAlign = TextAlign.Start,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    BasicTextField(
-                        value = value,
-                        onValueChange = { value = it },
-                        enabled = true,
-                        readOnly = false,
-                        textStyle = typography.labelLargeEmphasized.copy(
-                            color = colorScheme.onSurface,
-
-                            ),
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Text
-                        ),
-                        decorationBox = { innerTextField ->
-                            Box {
-                                if (value.isEmpty()) Text(
-                                    stringResource(Res.string.text),
-                                    style = typography.labelLargeEmphasized,
-                                    color = colorScheme.onSurface.copy(alpha = 0.4f)
-                                )
-                                innerTextField()
-                            }
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                            .border(4.dp, Color(0xFFF9BAC1), MaterialTheme.shapes.largeIncreased)
-                            .background(Color(0xFFFFEFF0), MaterialTheme.shapes.largeIncreased)
-                            .padding(36.dp)
-                    )
-                    Button(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .aspectRatio(5.0f)
-                            .shadow(4.dp, MaterialTheme.shapes.extraExtraLarge),
-                        onClick = terminarForm,
-                        colors = ButtonDefaults.buttonColors(
-                            colorScheme.surface
-                        ),
-                        shape = MaterialTheme.shapes.extraExtraLarge
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxWidth(),
-                            contentAlignment = Alignment.CenterStart
-                        ) {
-                            Image(
-                                modifier = Modifier
-                                    .fillMaxHeight(0.85f)
-                                    .aspectRatio(1f),
-                                painter = painterResource(Res.drawable.donut_frente),
-                                contentDescription = null
-                            )
-                        }
-                        Text(
-                            text = stringResource(Res.string.order),
-                            style = typography.displayLarge,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.weight(4f)
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SelectMenu(list: List<String>, modifier: Modifier = Modifier) {
+fun SelectMenu(
+    list: List<String>,
+    modifier: Modifier = Modifier,
+    textStyle: TextStyle = typography.headlineMedium
+) {
     var expanded by remember { mutableStateOf(false) }
     var selectedOption by remember { mutableStateOf<String?>(null) }
     val forma = RoundedCornerShape(24.dp)
@@ -262,7 +99,7 @@ fun SelectMenu(list: List<String>, modifier: Modifier = Modifier) {
         ) {
             Text(
                 text = selectedOption ?: stringResource(Res.string.chooseType),
-                style = typography.headlineMedium,
+                style = textStyle,
                 color = colorScheme.onSurface.copy(alpha = if (selectedOption == null) 0.4f else 1f),
                 modifier = Modifier.weight(1f)
             )
@@ -270,7 +107,10 @@ fun SelectMenu(list: List<String>, modifier: Modifier = Modifier) {
         }
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             list.forEach { item ->
-                DropdownMenuItem(text = { Text(item) }, onClick = { selectedOption = item; expanded = false })
+                DropdownMenuItem(text = { Text(
+                    text = item,
+                    style = textStyle
+                ) }, onClick = { selectedOption = item; expanded = false })
             }
         }
     }
@@ -280,18 +120,21 @@ fun SelectMenu(list: List<String>, modifier: Modifier = Modifier) {
 fun TextoSelector(
     list: List<String>,
     type: String,
+    modifier: Modifier = Modifier,
+    textStyle: TextStyle = typography.headlineLarge,
+    textStyle2: TextStyle = typography.headlineMedium,
 ) {
     Column(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         Text(
             text = type,
-            style = typography.headlineLarge,
+            style = textStyle,
             color = colorScheme.onSurface,
             maxLines = 1
         )
-        SelectMenu(list)
+        SelectMenu(list, textStyle = textStyle2)
     }
 }

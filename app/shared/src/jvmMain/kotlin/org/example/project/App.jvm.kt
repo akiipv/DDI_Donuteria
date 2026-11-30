@@ -101,9 +101,9 @@ actual fun menuPrincipal(navController: NavHostController) {
         ) {
             Scaffold(
                 topBar = {
-                    TopBarra {
-                        scope.launch { drawerState.open() }
-                    }
+                    TopBarra(
+                        { scope.launch { drawerState.open() } }
+                    )
                 }
             ) { innerPadding ->
                 Box(modifier = Modifier.padding(innerPadding)) {

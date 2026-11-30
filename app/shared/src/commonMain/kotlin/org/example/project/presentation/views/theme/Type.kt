@@ -40,7 +40,7 @@ fun AppTypography(): Typography {
     val baseline = Typography()
     return Typography(
         displayLargeEmphasized = baseline.displayLarge.copy(
-            fontFamily = displayFontFamily,
+            fontFamily = displayLarge,
             fontSize = 67.sp,
             color = colorScheme.scrim,
             fontWeight = FontWeight.Black,
@@ -60,6 +60,7 @@ fun AppTypography(): Typography {
         headlineMedium = baseline.headlineMedium.copy(fontFamily = displayFontFamily),
         headlineSmall = baseline.headlineSmall.copy(fontFamily = displayFontFamily),
 
+        titleLargeEmphasized = baseline.titleMedium.copy(fontFamily = bodyMedium),
         titleLarge = baseline.titleLarge.copy(fontFamily = displayFontFamily),
         titleMedium = baseline.titleMedium.copy(fontFamily = displayFontFamily),
         titleSmall = baseline.titleSmall.copy(fontFamily = displayFontFamily),

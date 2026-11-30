@@ -22,4 +22,6 @@
     <string name="menuOrder">Hacer pedido</string>
     <string name="menuSettings">Configuración</string>
     <string name="menuNotifications">Notificaciones</string>
+
+    <string name="mostPopulars">Más populares</string>
 </resources>
