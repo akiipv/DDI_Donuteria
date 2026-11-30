@@ -1,14 +1,25 @@
 <resources>
+    <string name="title">Donut shop :3</string>
     <string name="promo">The perfect circle where your best moment begins.</string>
     <string name="placeholder">Search</string>
+
     <string name="order">Make an order</string>
     <string name="orderTitle">How do you want your Donut?</string>
     <string name="details">Optional details</string>
-    <string name="title">Donut shop :3</string>
+
     <string name="chocolate">Chocolate</string>
     <string name="vanilla">Vanilla</string>
     <string name="cream">Cream</string>
+
     <string name="glazed">Glazed</string>
     <string name="flavor">Flavor</string>
     <string name="stuffed">Stuffed</string>
+
+    <string name="text">Text..</string>
+    <string name="chooseType">Choose type</string>
+
+    <string name="menuOffers">Show best offers</string>
+    <string name="menuOrder">Make an order</string>
+    <string name="menuSettings">Settings</string>
+    <string name="menuNotifications">Notifications</string>
 </resources>

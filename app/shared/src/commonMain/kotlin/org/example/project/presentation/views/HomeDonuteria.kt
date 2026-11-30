@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -37,6 +38,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.InputChipDefaults.horizontalArrangement
 import androidx.compose.material3.MaterialTheme
@@ -108,9 +110,6 @@ fun HomeDonuteria(
         modifier = Modifier
             .fillMaxSize()
             .background(color = colorScheme.surface),
-        topBar = {
-            topBarra {  }
-        }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -122,7 +121,7 @@ fun HomeDonuteria(
                         1.0f to colorScheme.secondary,
                         1.0f to Color.Transparent,
                         startY = 0f,
-                        endY = 187f
+                        endY = 10f
                     )
                 )
                 .background(
@@ -135,64 +134,67 @@ fun HomeDonuteria(
                     )
                 )
                 .padding(innerPadding)
-                .verticalScroll(state = rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(3f)
-            ) {
-                Row(
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                Column(
                     modifier = Modifier
-                        .fillMaxSize()
-                        .padding(start = 200.dp, end = 120.dp, bottom = 20.dp)
-                    //    .offset(y = 20.dp)
-                    ,
-                    horizontalArrangement = Arrangement.spacedBy(20.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = max(maxHeight, maxWidth * 0.4f)),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Box(
                         modifier = Modifier
-                            .weight(1.6f)
-                            .offset(y = (-35).dp),
-                        contentAlignment = Alignment.CenterStart
+                            .fillMaxWidth()
+                            .weight(1f)
                     ) {
-                        textBorde(Res.string.promo)
-                    }
-
-                    Box(
-                        modifier = Modifier
-                            .weight(2f),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        DonutWshadow(
+                        Row(
                             modifier = Modifier
-                                .align(Alignment.Center)
-                                .fillMaxWidth(0.6f),
-                            Res.drawable.donut_rosa
+                                .fillMaxSize()
+                                .padding(start = 200.dp, end = 120.dp, bottom = 20.dp),
+                            horizontalArrangement = Arrangement.spacedBy(20.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .weight(1.6f)
+                                    .offset(y = (-35).dp),
+                                contentAlignment = Alignment.CenterStart
+                            ) {
+                                TextBorde(Res.string.promo)
+                            }
+                            Box(
+                                modifier = Modifier.weight(2f),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                DonutWshadow(
+                                    modifier = Modifier
+                                        .align(Alignment.Center)
+                                        .fillMaxWidth(0.6f),
+                                    Res.drawable.donut_rosa
+                                )
+                            }
+                        }
+                        Image(
+                            painter = painterResource(Res.drawable.oferta),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .offset(y = (-30).dp)
+                                .fillMaxWidth(0.18f)
                         )
                     }
-                }
-
-                Image(
-                    painter = painterResource(Res.drawable.oferta),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .offset(y = (-30).dp)
-                        .fillMaxWidth(0.18f)
-                )
-            }
-            Spacer(Modifier.height(10.dp))
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 130.dp, end = 130.dp, bottom = 40.dp),
-                horizontalArrangement = Arrangement.spacedBy(50.dp)
-            ) {
-                state.donuts.forEach { donut ->
-                    DonutCard(donut, modifier = Modifier.weight(1f), pulsarBoton)
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 130.dp, end = 130.dp, bottom = 40.dp),
+                        horizontalArrangement = Arrangement.spacedBy(50.dp)
+                    ) {
+                        state.donuts.forEach { donut ->
+                            DonutCard(donut, modifier = Modifier.weight(1f), pulsarBoton)
+                        }
+                    }
                 }
             }
         }
@@ -307,23 +309,23 @@ fun DonutWshadow(
 }
 
 @Composable
-fun textBorde(
+fun TextBorde(
     resource: StringResource
 ) {
     Text(
         text = stringResource(resource),
-        style = typography.displayLarge.copy(
+        style = typography.displayLargeEmphasized.copy(
             drawStyle = Stroke(width = 5f, join = StrokeJoin.Round)
         )
     )
     Text(
         text = stringResource(resource),
-        style = typography.displayLarge
+        style = typography.displayLargeEmphasized
     )
 }
 
 @Composable
-fun topBarra(
+fun TopBarra(
     onClick: () -> Unit
 ) {
     Row(
@@ -335,13 +337,14 @@ fun topBarra(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = Icons.Default.Menu,
-            contentDescription = null,
-            modifier = Modifier
-                .size(60.dp)
-                .clickable(onClick = onClick)
-        )
+        IconButton(onClick = onClick) {
+            Icon(
+                imageVector = Icons.Default.Menu,
+                contentDescription = null,
+                modifier = Modifier
+                    .size(60.dp)
+            )
+        }
         Spacer(Modifier.weight(1f))
         Surface(
             modifier = Modifier
