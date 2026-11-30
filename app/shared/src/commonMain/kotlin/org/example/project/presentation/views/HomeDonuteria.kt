@@ -99,12 +99,27 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
+/**
+ * Representa la vista principal al entrar en la aplicación de la Donutería
+ * Es solo la plantilla para las plataformas
+ *
+ * @param viewModel
+ * @param pulsarBoton Evento al pulsar el botón
+ */
 @Composable
 expect fun HomeDonuteria(
     viewModel: DonutViewModel = koinViewModel(),
     pulsarBoton: () -> Unit
 )
 
+/**
+ * Representa las tarjetas donde vienen los datos de los Donuts
+ * Como el precio, el nombre e incluso una imagen
+ *
+ * @param item El estado con los elementos del donut que queremos visibles
+ * @param modifier Modifier para modificarlo dependiendo de la plataforma
+ * @param pulsarBoton Evento al pulsar el botón
+ */
 @Composable
 fun DonutCard(
     item: DonutUIState,
@@ -133,6 +148,15 @@ fun DonutCard(
         }
     }
 }
+
+/**
+ * Es el nombre junto a la imagen del Donut que van dentro de la tarjeta
+ * Está separado para tener más facilidad a la hora de personalizarlo en otras plataformas
+ *
+ * @param item El estado con los elementos del donut que queremos visibles
+ * @param modifier Modifier para modificarlo dependiendo de la plataforma
+ * @param spaced El espacio entre los componentes, para mayor personalización
+ */
 
 @Composable
 fun DonutWNombre(
@@ -171,6 +195,14 @@ fun DonutWNombre(
     }
 }
 
+/**
+ * Es el pequeño botón con el precio
+ * Está separado para tener más facilidad a la hora de personalizarlo en otras plataformas
+ *
+ * @param item El estado con los elementos del donut que queremos visibles
+ * @param pulsarBoton Evento al pulsar el botón
+ * @param modifier Modifier para modificarlo dependiendo de la plataforma
+ */
 @Composable
 fun CardPrecio(
     item: DonutUIState,
@@ -195,6 +227,13 @@ fun CardPrecio(
         )
     }
 }
+
+/**
+ * Componente de la imagen principal del Donut, con su sombra y su borde
+ *
+ * @param modifier Modifier para modificarlo dependiendo de la plataforma
+ * @param resource Para cambiar la imagen si se desea (aunque no lo he usado)
+ */
 
 @Composable
 fun DonutWshadow(
@@ -227,6 +266,15 @@ fun DonutWshadow(
     )
 }
 
+/**
+ * Componente del texto principal del anuncio, con otro texto haciendo borde para dar
+ * la ilusión de un extraExtraEXtraBold
+ *
+ * @param resource Para cambiar el texto
+ * @param sp Tamaño de la letra, para mayor personalización en otras plataformas como Android
+ * @param letterSpace Espacio entre letras, para mayor personalización en otras plataformas como Android
+ */
+
 @Composable
 fun TextBorde(
     resource: StringResource,
@@ -248,6 +296,14 @@ fun TextBorde(
         letterSpacing = letterSpace.sp
     )
 }
+
+/**
+ * La barra superior como indica su nombre, con su icono de menu hamburguesa,
+ * su barra de busqueda y el logo de la donutería
+ *
+ * @param onClick Evento al pulsar el icono hamburguesa
+ * @param modifier Modifier para modificarlo dependiendo de la plataforma
+ */
 
 @Composable
 fun TopBarra(
